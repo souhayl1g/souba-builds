@@ -1,0 +1,13 @@
+{
+  "rule": {
+    "reel": "demo-reel",
+    "keyword": "FLOW",
+    "resource": "resources/FLOW.md"
+  },
+  "comments": [
+    {"id": "example-01", "reel": "demo-reel", "text": " flow "},
+    {"id": "example-01", "reel": "demo-reel", "text": " flow "},
+    {"id": "example-02", "reel": "demo-reel", "text": "workflow"},
+    {"id": "example-03", "reel": "another-reel", "text": "FLOW"}
+  ]
+}
