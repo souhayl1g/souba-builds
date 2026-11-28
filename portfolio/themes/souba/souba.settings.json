@@ -1,0 +1,47 @@
+{
+  "name": "souba",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "--color-background-body",
+      "value": "#f6f6fa",
+      "source": "token",
+      "mode": "light"
+    },
+    {
+      "thing": "background-color",
+      "value": "#f6f6fa",
+      "source": "property",
+      "on": "app-shell",
+      "mode": "light"
+    },
+    {
+      "thing": "background-color",
+      "value": "#f6f6fa",
+      "source": "property",
+      "on": "layout-content",
+      "mode": "light"
+    },
+    {
+      "thing": "accent",
+      "value": "#3a44d6",
+      "source": "dial"
+    },
+    {
+      "thing": "font",
+      "value": "'Instrument Serif', Georgia, serif",
+      "source": "dial",
+      "on": "heading"
+    },
+    {
+      "thing": "background-color",
+      "value": "#f6f6fa",
+      "source": "property",
+      "on": "top-nav",
+      "mode": "light"
+    }
+  ],
+  "lifted": [],
+  "palette": "4b4896cbd31150962800b2671ffe285e7ab1f8ae456aa994be28f888e28b74db"
+}
