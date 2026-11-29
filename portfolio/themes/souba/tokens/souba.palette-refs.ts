@@ -5,7 +5,7 @@
 export const soubaPaletteRefs = {
   accent: {
     light: {40: '#3a44d6', 85: '#ccd4ed'},
-    dark: {30: '#2d3a96', 70: '#8ea5ff', 80: '#bac5eb'},
+    dark: {30: '#2d3a96', 75: '#a3b6f6'},
   },
   white: '#ffffff',
   black: '#000000',

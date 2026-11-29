@@ -108,18 +108,18 @@ export const soubaTheme = {
     "--color-syntax-attribute": "light-dark(#584400, #eec448)",
     "--color-syntax-property": "light-dark(#005348, #90d7c8)",
     "--color-syntax-punctuation": "light-dark(#525252, #b9b9b9)",
-    "--color-syntax-background": "light-dark(#ffffff, #111111)",
+    "--color-syntax-background": "light-dark(#ffffff, #020219)",
     "--color-syntax-added": "color-mix(in srgb, var(--color-success-muted) 25%, transparent)",
     "--color-syntax-removed": "color-mix(in srgb, var(--color-error-muted) 25%, transparent)",
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "light-dark(#ffffff, #262626)",
-    "--color-background-body": "light-dark(#f6f6fa, #1b1b1b)",
-    "--color-background-card": "light-dark(#ffffff, #1b1b1b)",
-    "--color-background-popover": "light-dark(#ffffff, #1b1b1b)",
-    "--color-background-muted": "light-dark(#f1f1f1, #1b1b1b)",
-    "--color-accent": "light-dark(#3a44d6, #8ea5ff)",
+    "--color-background-surface": "light-dark(#ffffff, #0e1430)",
+    "--color-background-body": "light-dark(#f6f6fa, #070b1a)",
+    "--color-background-card": "light-dark(#ffffff, #060924)",
+    "--color-background-popover": "light-dark(#ffffff, #060924)",
+    "--color-background-muted": "light-dark(#f1f1f1, #060924)",
+    "--color-accent": "light-dark(#3a44d6, #8f97ff)",
     "--color-accent-muted": "light-dark(#ccd4ed, #2d3a96)",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
@@ -128,7 +128,7 @@ export const soubaTheme = {
     "--color-text-primary": "light-dark(#000000, #ffffff)",
     "--color-text-secondary": "light-dark(#474747, #9e9e9e)",
     "--color-text-disabled": "light-dark(#919191, #525252)",
-    "--color-text-accent": "light-dark(#3a44d6, #bac5eb)",
+    "--color-text-accent": "light-dark(#3a44d6, #a3b6f6)",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
     "--color-on-accent": "light-dark(#ffffff, #000000)",
@@ -146,7 +146,7 @@ export const soubaTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "light-dark(#3a44d6, #bac5eb)",
+    "--color-icon-accent": "light-dark(#3a44d6, #a3b6f6)",
     "--color-icon-primary": "light-dark(#000000, #ffffff)",
     "--color-icon-secondary": "light-dark(#6a6a6a, #9e9e9e)",
     "--color-icon-disabled": "light-dark(#919191, #525252)",
@@ -158,7 +158,7 @@ export const soubaTheme = {
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
     "--color-border": "light-dark(#00000014, #ffffff1A)",
     "--color-border-emphasized": "light-dark(#d4d4d4, #525252)",
-    "--color-skeleton": "light-dark(#d4d4d4, #525252)",
+    "--color-skeleton": "light-dark(#d4d4d4, #363f5f)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -215,8 +215,7 @@ export const soubaTheme = {
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
-    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--focus-outline-color": "light-dark(#3a44d6, #8ea5ff)"
+    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -475,21 +474,33 @@ export const soubaTheme = {
       "variant:wash": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:surface": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:section": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:elevated": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       }
     },
@@ -498,21 +509,33 @@ export const soubaTheme = {
       "variant:wash": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:surface": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:section": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:elevated": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       }
     },
@@ -521,21 +544,33 @@ export const soubaTheme = {
       "variant:wash": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:surface": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:section": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       },
       "variant:elevated": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       }
     },
@@ -543,6 +578,9 @@ export const soubaTheme = {
       "base": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       }
     },
@@ -550,6 +588,9 @@ export const soubaTheme = {
       "base": {
         "@light": {
           "backgroundColor": "#f6f6fa"
+        },
+        "@dark": {
+          "backgroundColor": "#070b1a"
         }
       }
     }

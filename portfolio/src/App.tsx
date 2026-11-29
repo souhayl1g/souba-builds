@@ -11,14 +11,13 @@ import {Link} from '@astryxdesign/core/Link';
 import {TopNav} from '@astryxdesign/core/TopNav';
 import {rtlStyles} from '@astryxdesign/core/utils';
 import {ArrowRightIcon} from '@heroicons/react/20/solid';
-import {Kicker, gridPaper, RED, INK} from './ui';
+import {Kicker, gridPaper, MINT, GOLD} from './ui';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Everything below the hero loads after first paint, so the hero shows fast.
+// Below-the-fold sections and the 3D ring load after first paint, so the hero text shows fast.
 const Sections = lazy(() => import('./Sections'));
-
-const RING = 2 * Math.PI * 236;
+const Ring3D = lazy(() => import('./Ring3D'));
 
 const WIDE = '(min-width: 900px)';
 function useIsWide() {
@@ -32,6 +31,18 @@ function useIsWide() {
     () => true,
   );
 }
+
+// Static stand-in for the ring: shown before WebGL is ready, or if it never is.
+const poster = {
+  position: 'absolute',
+  inset: '14%',
+  borderRadius: 'var(--radius-full)',
+  background: `conic-gradient(from 200deg, #241a8f, #4b3cf0, #8a4dff, ${MINT}, ${GOLD}, #241a8f)`,
+  WebkitMask: 'radial-gradient(circle, transparent 52%, black 53%, black 70%, transparent 71%)',
+  mask: 'radial-gradient(circle, transparent 52%, black 53%, black 70%, transparent 71%)',
+  opacity: 0.55,
+  filter: 'blur(0.125rem)',
+} as const;
 
 export default function App() {
   const root = useRef<HTMLElement>(null);
@@ -48,17 +59,14 @@ export default function App() {
         gsap.ticker.lagSmoothing(0);
 
         const tl = gsap.timeline({defaults: {ease: 'expo.out', duration: 1.1}});
-        tl.from('.hero-arc', {strokeDashoffset: RING, duration: 1.6, ease: 'power3.inOut'})
-          .from('.hero-dash', {rotate: -90, opacity: 0, transformOrigin: '50% 50%', duration: 1.4}, 0)
-          .from('.hero-photo', {scale: 0.82, opacity: 0}, 0.25)
-          .from('.hero-kicker', {opacity: 0, letterSpacing: '1.2em'}, 0.35)
+        tl.from('.nav-in', {opacity: 0, y: -12, stagger: 0.06, duration: 0.8}, 0.1)
+          .from('.hero-ring', {opacity: 0, scale: 0.9, duration: 1.6}, 0)
+          .from('.hero-kicker', {opacity: 0, letterSpacing: '1.4em'}, 0.35)
           .from('.hero-title', {clipPath: 'inset(0 0 100% 0)', yPercent: 30}, 0.55)
           .from('.hero-sub', {opacity: 0, y: 16, stagger: 0.08}, 0.8)
-          .from('.hero-side', {opacity: 0, x: -24, stagger: 0.1}, 0.9)
-          .from('.nav-in', {opacity: 0, y: -12, stagger: 0.06, duration: 0.8}, 0.2);
+          .from('.hero-side', {opacity: 0, x: -24, stagger: 0.1}, 0.9);
 
-        gsap.to('.hero-dash', {rotate: 120, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
-        gsap.to('.hero-photo', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+        gsap.to('.hero-ring', {yPercent: 14, scale: 0.92, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
         gsap.fromTo('.progress', {scaleX: 0}, {scaleX: 1, ease: 'none', scrollTrigger: {start: 0, end: 'max', scrub: 0.3}});
 
         return () => {
@@ -71,11 +79,11 @@ export default function App() {
   );
 
   return (
-    <VStack ref={root} style={gridPaper}>
+    <VStack ref={root} style={{...gridPaper, background: 'radial-gradient(ellipse at 50% 30%, #13204a 0%, #070b1a 60%)'}}>
       <VStack
         className="progress"
         aria-hidden
-        style={{position: 'fixed', insetInline: 0, top: 0, height: '0.2rem', background: RED, transformOrigin: '0 50%', zIndex: 20}}
+        style={{position: 'fixed', insetInline: 0, top: 0, height: '0.2rem', background: `linear-gradient(90deg, ${MINT}, ${GOLD})`, transformOrigin: '0 50%', zIndex: 20}}
       />
       <Layout
         header={
@@ -87,10 +95,10 @@ export default function App() {
             }
             endContent={
               <HStack gap={isWide ? 6 : 3} wrap="wrap" className="nav-in" style={{letterSpacing: '0.2em', textTransform: 'uppercase'}}>
-                <Link href="#work" type="label" color="accent">Work</Link>
-                <Link href="#demo" type="label" color="accent">Demo</Link>
-                <Link href="#course" type="label" color="accent">Course</Link>
-                <Link href="#contact" type="label" color="accent">Contact</Link>
+                <Link href="#about" type="label" color="primary">About</Link>
+                <Link href="#work" type="label" color="primary">Work</Link>
+                <Link href="#demo" type="label" color="primary">Demo</Link>
+                <Link href="#contact" type="label" color="primary">Contact</Link>
               </HStack>
             }
           />
@@ -98,64 +106,49 @@ export default function App() {
         content={
           <LayoutContent role="main" padding={6}>
             <VStack gap={10} hAlign="center">
-              <VStack className="hero" gap={4} hAlign="center" width="100%" style={{position: 'relative', paddingBlock: 'var(--spacing-6)'}}>
-                {isWide && (<>
-                <HStack className="hero-side" gap={2} style={{position: 'absolute', insetInlineStart: 0, top: '38%', color: RED}} aria-hidden>
-                  <Text type="label" color="inherit">01</Text>
-                  <Text type="label" color="inherit">———→</Text>
-                </HStack>
-                <VStack className="hero-side" gap={3} style={{position: 'absolute', insetInlineEnd: 0, top: '34%', color: RED}} aria-hidden>
-                  <Text type="label" color="inherit">●</Text>
-                  <Text type="label" color="inherit">·</Text>
-                  <Text type="label" color="inherit">·</Text>
-                  <Text type="label" color="inherit">·</Text>
-                </VStack>
-                </>)}
+              <VStack className="hero" gap={2} hAlign="center" width="100%" style={{position: 'relative', paddingBlock: 'var(--spacing-4)'}}>
+                {isWide && (
+                  <>
+                    <HStack className="hero-side" gap={3} vAlign="center" style={{position: 'absolute', insetInlineStart: 0, top: '42%'}} aria-hidden>
+                      <Text type="label" color="primary">01</Text>
+                      <VStack style={{width: '3.5rem', height: '1px', background: 'color-mix(in srgb, white 40%, transparent)'}} />
+                    </HStack>
+                    <VStack className="hero-side" gap={4} hAlign="center" style={{position: 'absolute', insetInlineEnd: 0, top: '36%'}} aria-hidden>
+                      <VStack style={{width: '0.375rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'white'}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
+                    </VStack>
+                  </>
+                )}
 
-                <Kicker className="hero-kicker">Claude Code · بالدارجة</Kicker>
-
-                <VStack hAlign="center" vAlign="center" style={{position: 'relative', width: 'min(30rem, 78vw)', aspectRatio: '1'}}>
-                  <svg viewBox="0 0 500 500" width="100%" height="100%" style={{position: 'absolute', inset: 0, overflow: 'visible'}} aria-hidden>
-                    <circle className="hero-dash" cx="250" cy="250" r="248" fill="none" stroke={INK} strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 7" />
-                    <circle
-                      className="hero-arc"
-                      cx="250"
-                      cy="250"
-                      r="236"
-                      fill="none"
-                      stroke={RED}
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeDasharray={RING}
-                      strokeDashoffset={RING * 0.42}
-                      transform="rotate(160 250 250)"
-                    />
-                  </svg>
-                  <img
-                    className="hero-photo"
-                    src="/media/souhayl-720.webp"
-                    srcSet="/media/souhayl-720.webp 720w, /media/souhayl-1080.webp 1080w"
-                    sizes="(max-width: 640px) 70vw, 26rem"
-                    width={720}
-                    height={720}
-                    fetchPriority="high"
-                    alt="Souhayl Guenichi, smiling"
-                    style={{width: '86%', height: '86%', borderRadius: 'var(--radius-full)', objectFit: 'cover'}}
-                  />
+                <VStack className="hero-ring" hAlign="center" vAlign="center" style={{position: 'relative', width: 'min(40rem, 92vw)', aspectRatio: '1'}}>
+                  <VStack aria-hidden style={poster} />
+                  <Suspense fallback={null}>
+                    <Ring3D />
+                  </Suspense>
                 </VStack>
 
-                <VStack hAlign="center" gap={3} style={{marginTop: 'calc(var(--spacing-10) * -1)', position: 'relative'}}>
-                  <Heading level={1} type="display-1" color="accent" justify="center" className="hero-title" style={{fontSize: 'clamp(3.25rem, 9vw, 7.5rem)', lineHeight: 0.95, fontWeight: 400}}>
+                <VStack hAlign="center" gap={3} style={{marginTop: 'calc(var(--spacing-10) * -2.6)', position: 'relative'}}>
+                  <VStack className="hero-kicker" style={{color: 'white', letterSpacing: isWide ? '0.7em' : '0.3em', textTransform: 'uppercase'}}>
+                    <Text type="large" color="inherit">Claude Code · بالدارجة</Text>
+                  </VStack>
+                  <Heading
+                    level={1}
+                    type="display-1"
+                    justify="center"
+                    className="hero-title"
+                    style={{color: 'white', fontSize: 'clamp(3.25rem, 9.5vw, 8rem)', lineHeight: 0.95, fontWeight: 400, textTransform: 'uppercase', textShadow: '0 0.5rem 2.5rem rgb(7 11 26 / 0.7)'}}>
                     Souba Builds
                   </Heading>
-                  <VStack className="hero-sub" style={{color: RED}}>
-                    <Text type="label" color="inherit">✦</Text>
+                  <VStack className="hero-sub" style={{color: 'white'}}>
+                    <Text type="label" color="inherit">▲</Text>
                   </VStack>
                   <Kicker tone="ink" className="hero-sub">Apps · Automations · AI agents</Kicker>
                   <VStack className="hero-sub" maxWidth={560}>
                     <Text type="large" color="secondary" justify="center" textWrap="balance">
-                      I’m Souhayl, a Tunisian engineer. I build small systems that save real hours with Claude Code, test them
-                      before they go live, and teach every build in Darija.
+                      I build small systems that save real hours with Claude Code, test them before they go live, and teach
+                      every build in Darija.
                     </Text>
                   </VStack>
                   <HStack gap={3} wrap="wrap" hAlign="center" className="hero-sub">

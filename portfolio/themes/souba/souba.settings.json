@@ -40,6 +40,45 @@
       "source": "property",
       "on": "top-nav",
       "mode": "light"
+    },
+    {
+      "thing": "--color-background-body",
+      "value": "#070b1a",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "background-color",
+      "value": "#070b1a",
+      "source": "property",
+      "on": "app-shell",
+      "mode": "dark"
+    },
+    {
+      "thing": "background-color",
+      "value": "#070b1a",
+      "source": "property",
+      "on": "layout-content",
+      "mode": "dark"
+    },
+    {
+      "thing": "background-color",
+      "value": "#070b1a",
+      "source": "property",
+      "on": "top-nav",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-accent",
+      "value": "#8f97ff",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-background-surface",
+      "value": "#0e1430",
+      "source": "token",
+      "mode": "dark"
     }
   ],
   "lifted": [],

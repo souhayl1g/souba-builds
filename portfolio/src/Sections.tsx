@@ -14,7 +14,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import {Divider} from '@astryxdesign/core/Divider';
 import {runRule, ENABLED_REEL, type DemoRow} from './demo';
-import {Kicker, hatch, RED, INK} from './ui';
+import {Kicker, hatch, MINT, INK} from './ui';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -134,6 +134,33 @@ export default function Sections() {
   return (
     <VStack ref={root} gap={10} width="100%" hAlign="center">
       <Section maxWidth={PAGE} width="100%" padding={6} variant="transparent">
+        <Grid columns={{minWidth: 300}} gap={8} align="center">
+          <VStack hAlign="center" className="reveal">
+            <VStack hAlign="center" vAlign="center" style={{position: 'relative', width: 'min(22rem, 70vw)', aspectRatio: '1', borderRadius: 'var(--radius-full)', border: `1px solid ${MINT}`, padding: 'var(--spacing-3)'}}>
+              <img
+                src="/media/souhayl-720.webp"
+                width={720}
+                height={720}
+                loading="lazy"
+                alt="Souhayl Guenichi, smiling"
+                style={{width: '100%', height: '100%', borderRadius: 'var(--radius-full)', objectFit: 'cover'}}
+              />
+            </VStack>
+          </VStack>
+          <VStack gap={4} className="reveal">
+            <Kicker>About</Kicker>
+            <Heading level={2} type="display-2" color="accent" id="about" style={{fontWeight: 400}}>
+              Hi, I’m Souhayl
+            </Heading>
+            <Text type="large" color="secondary">
+              A Tunisian engineer who builds with Claude Code every day. I make small apps, automations and agents for
+              creators and businesses, test them before they touch a real customer, and show every step in Darija on Instagram.
+            </Text>
+          </VStack>
+        </Grid>
+      </Section>
+
+      <Section maxWidth={PAGE} width="100%" padding={6} variant="transparent">
         <VStack gap={6}>
           <SectionHead kicker="What I build" title="Three kinds of builds" id="services" />
           <Grid columns={{minWidth: 260}} gap={4} className="stagger">
@@ -141,7 +168,7 @@ export default function Sections() {
               <VStack key={s.n} className="stagger-item">
                 <Card padding={6} elevation="low">
                   <VStack gap={3} hAlign="center">
-                    <VStack hAlign="center" vAlign="center" style={{width: '4.5rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', border: `1px solid ${RED}`, color: RED}}>
+                    <VStack hAlign="center" vAlign="center" style={{width: '4.5rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', border: `1px solid ${MINT}`, color: MINT}}>
                       <Text type="label" color="inherit">{s.n}</Text>
                     </VStack>
                     <Kicker>{s.title}</Kicker>
@@ -163,7 +190,7 @@ export default function Sections() {
               <VStack
                 className="frame-offset"
                 aria-hidden
-                style={{position: 'absolute', inset: 0, transform: 'translate(1.25rem, 1.25rem)', border: `1px solid ${RED}`}}
+                style={{position: 'absolute', inset: 0, transform: 'translate(1.25rem, 1.25rem)', border: `1px solid ${MINT}`}}
               />
               <VStack gap={2} padding={6} style={{...hatch, position: 'relative', background: 'var(--color-background-surface)', border: `1px solid ${INK}`}}>
                 <Text type="code">{'$ node execution/comment-to-dm/preview.mjs'}</Text>
@@ -247,7 +274,7 @@ export default function Sections() {
         </VStack>
       </Section>
 
-      <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: RED, color: 'var(--color-background-body)'}}>
+      <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: 'linear-gradient(120deg, #241a8f, #4b3cf0 45%, #8a4dff)', color: 'white'}}>
         <VStack style={{letterSpacing: '0.42em', textTransform: 'uppercase'}}>
           <Text type="label" color="inherit" weight="semibold">Let’s build yours</Text>
         </VStack>
