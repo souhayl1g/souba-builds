@@ -13,6 +13,8 @@ import {Link} from '@astryxdesign/core/Link';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import {Divider} from '@astryxdesign/core/Divider';
+import {Theme} from '@astryxdesign/core/theme';
+import {themes, defaultThemeSlug} from './astryx-themes';
 import {runRule, ENABLED_REEL, type DemoRow} from './demo';
 import {Kicker, hatch, MINT, INK, BAND_GRADIENT, tapTarget} from './ui';
 
@@ -274,6 +276,8 @@ export default function Sections() {
         </VStack>
       </Section>
 
+      {/* The band is always indigo, so its buttons keep the dark-mode tokens in both themes. */}
+      <Theme theme={themes[defaultThemeSlug]} mode="dark">
       <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: BAND_GRADIENT, color: 'white'}}>
         <Kicker tone="plain">Let’s build yours</Kicker>
         <Heading level={2} type="display-1" color="inherit" justify="center" id="contact" className="band-title" style={{fontWeight: 700, letterSpacing: '-0.03em', fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', lineHeight: 1}}>
@@ -290,6 +294,7 @@ export default function Sections() {
           <Button label="Follow the builds" variant="secondary" size="lg" href={INSTAGRAM_URL} />
         </HStack>
       </VStack>
+      </Theme>
 
       <VStack gap={3} hAlign="center" width="100%">
         <Divider />

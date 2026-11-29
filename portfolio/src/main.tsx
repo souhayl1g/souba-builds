@@ -9,12 +9,25 @@ import type {Mode} from './ui';
 
 const KEY = 'souba-mode';
 
+// Storage can be blocked (privacy settings); fall back to memory instead of crashing.
+function readMode(): Mode {
+  try {
+    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
 function Root() {
-  const [mode, setMode] = useState<Mode>(() => (localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'));
+  const [mode, setMode] = useState<Mode>(readMode);
   const toggle = useCallback(() => setMode((m) => (m === 'dark' ? 'light' : 'dark')), []);
 
   useEffect(() => {
-    localStorage.setItem(KEY, mode);
+    try {
+      localStorage.setItem(KEY, mode);
+    } catch {
+      // Not persisted; the switch still works for this visit.
+    }
     document.documentElement.style.colorScheme = mode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#070b1a' : '#e8ebfa');
   }, [mode]);
