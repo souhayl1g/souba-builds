@@ -11,7 +11,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {TopNav} from '@astryxdesign/core/TopNav';
 import {rtlStyles} from '@astryxdesign/core/utils';
 import {ArrowRightIcon} from '@heroicons/react/20/solid';
-import {Kicker, gridPaper, MINT, GOLD} from './ui';
+import {Kicker, gridPaper, MINT, GOLD, PAGE_GLOW, tapTarget} from './ui';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -43,6 +43,8 @@ const poster = {
   opacity: 0.55,
   filter: 'blur(0.125rem)',
 } as const;
+
+const RING = 'min(40rem, 92vw)';
 
 export default function App() {
   const root = useRef<HTMLElement>(null);
@@ -79,7 +81,7 @@ export default function App() {
   );
 
   return (
-    <VStack ref={root} style={{...gridPaper, background: 'radial-gradient(ellipse at 50% 30%, #13204a 0%, #070b1a 60%)'}}>
+    <VStack ref={root} style={{...gridPaper, background: PAGE_GLOW}}>
       <VStack
         className="progress"
         aria-hidden
@@ -95,10 +97,10 @@ export default function App() {
             }
             endContent={
               <HStack gap={isWide ? 6 : 3} wrap="wrap" className="nav-in" style={{letterSpacing: '0.2em', textTransform: 'uppercase'}}>
-                <Link href="#about" type="label" color="primary">About</Link>
-                <Link href="#work" type="label" color="primary">Work</Link>
-                <Link href="#demo" type="label" color="primary">Demo</Link>
-                <Link href="#contact" type="label" color="primary">Contact</Link>
+                <Link href="#about" type="label" color="primary" style={tapTarget}>About</Link>
+                <Link href="#work" type="label" color="primary" style={tapTarget}>Work</Link>
+                <Link href="#demo" type="label" color="primary" style={tapTarget}>Demo</Link>
+                <Link href="#contact" type="label" color="primary" style={tapTarget}>Contact</Link>
               </HStack>
             }
           />
@@ -122,14 +124,14 @@ export default function App() {
                   </>
                 )}
 
-                <VStack className="hero-ring" hAlign="center" vAlign="center" style={{position: 'relative', width: 'min(40rem, 92vw)', aspectRatio: '1'}}>
+                <VStack className="hero-ring" hAlign="center" vAlign="center" style={{position: 'relative', width: RING, aspectRatio: '1'}}>
                   <VStack aria-hidden style={poster} />
                   <Suspense fallback={null}>
                     <Ring3D />
                   </Suspense>
                 </VStack>
 
-                <VStack hAlign="center" gap={3} style={{marginTop: 'calc(var(--spacing-10) * -2.6)', position: 'relative'}}>
+                <VStack hAlign="center" gap={3} style={{marginTop: `calc(${RING} * -0.16)`, position: 'relative'}}>
                   <VStack className="hero-kicker" style={{color: 'white', letterSpacing: isWide ? '0.7em' : '0.3em', textTransform: 'uppercase'}}>
                     <Text type="large" color="inherit">Claude Code · بالدارجة</Text>
                   </VStack>
@@ -144,7 +146,7 @@ export default function App() {
                   <VStack className="hero-sub" style={{color: 'white'}}>
                     <Text type="label" color="inherit">▲</Text>
                   </VStack>
-                  <Kicker tone="ink" className="hero-sub">Apps · Automations · AI agents</Kicker>
+                  <Kicker tone="ink" className="hero-sub">Apps&nbsp;· Automations&nbsp;· AI&nbsp;agents</Kicker>
                   <VStack className="hero-sub" maxWidth={560}>
                     <Text type="large" color="secondary" justify="center" textWrap="balance">
                       I build small systems that save real hours with Claude Code, test them before they go live, and teach
@@ -153,12 +155,12 @@ export default function App() {
                   </VStack>
                   <HStack gap={3} wrap="wrap" hAlign="center" className="hero-sub">
                     <Button
-                      label="Discuss a custom workflow"
+                      label="Discuss a custom workflow" size="lg"
                       variant="primary"
                       href="#contact"
                       endContent={<Icon icon={ArrowRightIcon} size="sm" color="inherit" xstyle={rtlStyles.mirror} />}
                     />
-                    <Button label="Try the bot demo" variant="secondary" href="#demo" />
+                    <Button label="Try the bot demo" variant="secondary" size="lg" href="#demo" />
                   </HStack>
                 </VStack>
               </VStack>

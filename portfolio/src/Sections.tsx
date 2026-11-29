@@ -14,7 +14,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import {Divider} from '@astryxdesign/core/Divider';
 import {runRule, ENABLED_REEL, type DemoRow} from './demo';
-import {Kicker, hatch, MINT, INK} from './ui';
+import {Kicker, hatch, MINT, INK, BAND_GRADIENT, tapTarget} from './ui';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -138,7 +138,7 @@ export default function Sections() {
           <VStack hAlign="center" className="reveal">
             <VStack hAlign="center" vAlign="center" style={{position: 'relative', width: 'min(22rem, 70vw)', aspectRatio: '1', borderRadius: 'var(--radius-full)', border: `1px solid ${MINT}`, padding: 'var(--spacing-3)'}}>
               <img
-                src="/media/souhayl-720.webp"
+                src="/media/souhayl-pro-720.webp"
                 width={720}
                 height={720}
                 loading="lazy"
@@ -274,10 +274,8 @@ export default function Sections() {
         </VStack>
       </Section>
 
-      <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: 'linear-gradient(120deg, #241a8f, #4b3cf0 45%, #8a4dff)', color: 'white'}}>
-        <VStack style={{letterSpacing: '0.42em', textTransform: 'uppercase'}}>
-          <Text type="label" color="inherit" weight="semibold">Let’s build yours</Text>
-        </VStack>
+      <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: BAND_GRADIENT, color: 'white'}}>
+        <Kicker tone="plain">Let’s build yours</Kicker>
         <Heading level={2} type="display-1" color="inherit" justify="center" id="contact" className="band-title" style={{fontWeight: 400, fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', lineHeight: 1}}>
           Discuss a custom workflow
         </Heading>
@@ -288,17 +286,17 @@ export default function Sections() {
           </Text>
         </VStack>
         <HStack gap={3} wrap="wrap" hAlign="center">
-          <Button label="DM @souba.builds" variant="secondary" href={DM_URL} />
-          <Button label="Follow the builds" variant="ghost" href={INSTAGRAM_URL} />
+          <Button label="DM @souba.builds" variant="primary" size="lg" href={DM_URL} />
+          <Button label="Follow the builds" variant="secondary" size="lg" href={INSTAGRAM_URL} />
         </HStack>
       </VStack>
 
       <VStack gap={3} hAlign="center" width="100%">
         <Divider />
         <HStack gap={6} wrap="wrap" hAlign="center" style={{letterSpacing: '0.2em', textTransform: 'uppercase'}}>
-          <Link href={EDITING_URL} isExternalLink type="label">Video editing / UGC</Link>
-          <Link href={GITHUB_URL} isExternalLink type="label">GitHub</Link>
-          <Link href={INSTAGRAM_URL} isExternalLink type="label">Instagram</Link>
+          <Link href={EDITING_URL} isExternalLink type="label" style={tapTarget}>Video editing / UGC</Link>
+          <Link href={GITHUB_URL} isExternalLink type="label" style={tapTarget}>GitHub</Link>
+          <Link href={INSTAGRAM_URL} isExternalLink type="label" style={tapTarget}>Instagram</Link>
         </HStack>
         <Text type="supporting" color="secondary">© 2026 Souba Builds · Tunis</Text>
       </VStack>
