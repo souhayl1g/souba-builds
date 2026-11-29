@@ -29,12 +29,6 @@
       "source": "dial"
     },
     {
-      "thing": "font",
-      "value": "'Instrument Serif', Georgia, serif",
-      "source": "dial",
-      "on": "heading"
-    },
-    {
       "thing": "background-color",
       "value": "#f6f6fa",
       "source": "property",
@@ -79,6 +73,18 @@
       "value": "#0e1430",
       "source": "token",
       "mode": "dark"
+    },
+    {
+      "thing": "font",
+      "value": "Inter Tight",
+      "source": "dial",
+      "on": "heading"
+    },
+    {
+      "thing": "font",
+      "value": "inter",
+      "source": "dial",
+      "on": "body"
     }
   ],
   "lifted": [],

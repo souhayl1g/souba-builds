@@ -11,7 +11,8 @@ import {Link} from '@astryxdesign/core/Link';
 import {TopNav} from '@astryxdesign/core/TopNav';
 import {rtlStyles} from '@astryxdesign/core/utils';
 import {ArrowRightIcon} from '@heroicons/react/20/solid';
-import {Kicker, gridPaper, MINT, GOLD, PAGE_GLOW, tapTarget} from './ui';
+import {Kicker, gridPaper, MINT, GOLD, PAGE_GLOW, HERO_INK, modeVars, tapTarget, type Mode} from './ui';
+import {MoonIcon, SunIcon} from '@heroicons/react/24/outline';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -46,7 +47,7 @@ const poster = {
 
 const RING = 'min(40rem, 92vw)';
 
-export default function App() {
+export default function App({mode, onToggleMode}: {mode: Mode; onToggleMode: () => void}) {
   const root = useRef<HTMLElement>(null);
   const isWide = useIsWide();
 
@@ -81,7 +82,7 @@ export default function App() {
   );
 
   return (
-    <VStack ref={root} style={{...gridPaper, background: PAGE_GLOW}}>
+    <VStack ref={root} style={{...gridPaper, ...modeVars(mode), background: PAGE_GLOW}}>
       <VStack
         className="progress"
         aria-hidden
@@ -101,6 +102,13 @@ export default function App() {
                 <Link href="#work" type="label" color="primary" style={tapTarget}>Work</Link>
                 <Link href="#demo" type="label" color="primary" style={tapTarget}>Demo</Link>
                 <Link href="#contact" type="label" color="primary" style={tapTarget}>Contact</Link>
+                <Button
+                  isIconOnly
+                  variant="ghost"
+                  label={mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  icon={<Icon icon={mode === 'dark' ? SunIcon : MoonIcon} size="sm" color="inherit" />}
+                  onClick={onToggleMode}
+                />
               </HStack>
             }
           />
@@ -113,13 +121,13 @@ export default function App() {
                   <>
                     <HStack className="hero-side" gap={3} vAlign="center" style={{position: 'absolute', insetInlineStart: 0, top: '42%'}} aria-hidden>
                       <Text type="label" color="primary">01</Text>
-                      <VStack style={{width: '3.5rem', height: '1px', background: 'color-mix(in srgb, white 40%, transparent)'}} />
+                      <VStack style={{width: '3.5rem', height: '1px', background: 'color-mix(in srgb, var(--color-text-primary) 40%, transparent)'}} />
                     </HStack>
                     <VStack className="hero-side" gap={4} hAlign="center" style={{position: 'absolute', insetInlineEnd: 0, top: '36%'}} aria-hidden>
-                      <VStack style={{width: '0.375rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'white'}} />
-                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
-                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
-                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, white 35%, transparent)'}} />
+                      <VStack style={{width: '0.375rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: HERO_INK}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, var(--color-text-primary) 35%, transparent)'}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, var(--color-text-primary) 35%, transparent)'}} />
+                      <VStack style={{width: '0.25rem', aspectRatio: '1', borderRadius: 'var(--radius-full)', background: 'color-mix(in srgb, var(--color-text-primary) 35%, transparent)'}} />
                     </VStack>
                   </>
                 )}
@@ -132,25 +140,24 @@ export default function App() {
                 </VStack>
 
                 <VStack hAlign="center" gap={3} style={{marginTop: `calc(${RING} * -0.16)`, position: 'relative'}}>
-                  <VStack className="hero-kicker" style={{color: 'white', letterSpacing: isWide ? '0.7em' : '0.3em', textTransform: 'uppercase'}}>
-                    <Text type="large" color="inherit">Claude Code · بالدارجة</Text>
+                  <VStack className="hero-kicker" style={{color: HERO_INK, letterSpacing: isWide ? '0.7em' : '0.3em', textTransform: 'uppercase'}}>
+                    <Text type="large" color="inherit">Claude Code</Text>
                   </VStack>
                   <Heading
                     level={1}
                     type="display-1"
                     justify="center"
                     className="hero-title"
-                    style={{color: 'white', fontSize: 'clamp(3.25rem, 9.5vw, 8rem)', lineHeight: 0.95, fontWeight: 400, textTransform: 'uppercase', textShadow: '0 0.5rem 2.5rem rgb(7 11 26 / 0.7)'}}>
+                    style={{color: HERO_INK, fontSize: 'clamp(3.25rem, 9.5vw, 8rem)', lineHeight: 0.95, fontWeight: 600, letterSpacing: '-0.03em', textTransform: 'uppercase', textShadow: 'var(--hero-shadow)'}}>
                     Souba Builds
                   </Heading>
-                  <VStack className="hero-sub" style={{color: 'white'}}>
+                  <VStack className="hero-sub" style={{color: HERO_INK}}>
                     <Text type="label" color="inherit">▲</Text>
                   </VStack>
                   <Kicker tone="ink" className="hero-sub">Apps&nbsp;· Automations&nbsp;· AI&nbsp;agents</Kicker>
                   <VStack className="hero-sub" maxWidth={560}>
                     <Text type="large" color="secondary" justify="center" textWrap="balance">
-                      I build small systems that save real hours with Claude Code, test them before they go live, and teach
-                      every build in Darija.
+                      I build small systems that save real hours with Claude Code, and test them before they go live.
                     </Text>
                   </VStack>
                   <HStack gap={3} wrap="wrap" hAlign="center" className="hero-sub">

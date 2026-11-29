@@ -1,2 +1,9 @@
 /* Written by `astryx experimental theme editor show souba` after every build of themes/souba/; do not edit it here. Change the theme with the editor. */
-@import "@astryxdesign/theme-neutral/fonts.css";
+@import "@fontsource/inter-tight/400.css";
+@import "@fontsource/inter-tight/500.css";
+@import "@fontsource/inter-tight/600.css";
+@import "@fontsource/inter-tight/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";

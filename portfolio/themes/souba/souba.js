@@ -92,8 +92,8 @@ export const soubaTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
-    "--font-family-heading": "\"Instrument Serif\", Georgia, serif",
+    "--font-family-body": "Inter, system-ui, sans-serif",
+    "--font-family-heading": "\"Inter Tight\", system-ui, sans-serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
@@ -645,12 +645,12 @@ export const soubaTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Figtree",
-        "fallbacks": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+        "family": "Inter",
+        "fallbacks": "system-ui, sans-serif"
       },
       "heading": {
-        "family": "Instrument Serif",
-        "fallbacks": "Georgia, serif",
+        "family": "Inter Tight",
+        "fallbacks": "system-ui, sans-serif",
         "weights": {
           "3": "bold",
           "4": "bold"

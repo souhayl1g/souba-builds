@@ -57,7 +57,7 @@ function SectionHead({kicker, title, id}: {kicker: string; title: string; id: st
   return (
     <VStack gap={2} className="reveal">
       <Kicker>{kicker}</Kicker>
-      <Heading level={2} type="display-2" color="accent" id={id} style={{fontWeight: 400}}>
+      <Heading level={2} type="display-2" color="accent" id={id} style={{fontWeight: 600, letterSpacing: '-0.02em'}}>
         {title}
       </Heading>
     </VStack>
@@ -73,7 +73,7 @@ function BotDemo() {
     <Card padding={6}>
       <VStack gap={4}>
         <HStack gap={2}>
-          <Badge label="Local demo · تجربة محلّية" variant="info" />
+          <Badge label="Local demo" variant="info" />
           <Badge label="No messages sent" variant="neutral" />
         </HStack>
         <Text type="body" color="secondary">
@@ -149,12 +149,12 @@ export default function Sections() {
           </VStack>
           <VStack gap={4} className="reveal">
             <Kicker>About</Kicker>
-            <Heading level={2} type="display-2" color="accent" id="about" style={{fontWeight: 400}}>
+            <Heading level={2} type="display-2" color="accent" id="about" style={{fontWeight: 600, letterSpacing: '-0.02em'}}>
               Hi, I’m Souhayl
             </Heading>
             <Text type="large" color="secondary">
               A Tunisian engineer who builds with Claude Code every day. I make small apps, automations and agents for
-              creators and businesses, test them before they touch a real customer, and show every step in Darija on Instagram.
+              creators and businesses, test them before they touch a real customer, and share every step on Instagram.
             </Text>
           </VStack>
         </Grid>
@@ -253,7 +253,7 @@ export default function Sections() {
           <SectionHead kicker="Course" title="Claude Code Foundations" id="course" />
           <VStack className="reveal" maxWidth={640}>
             <Text type="body" color="secondary">
-              Four practical lessons, taught in Darija with exact commands on screen. Each one ends with something you can run and check.
+              Four practical lessons, with exact commands on screen. Each one ends with something you can run and check.
             </Text>
           </VStack>
           <Grid columns={{minWidth: 220}} gap={4} className="stagger">
@@ -261,7 +261,7 @@ export default function Sections() {
               <VStack key={l.n} className="stagger-item">
                 <Card padding={5}>
                   <VStack gap={3}>
-                    <Heading level={3} type="display-3" color="accent" style={{fontWeight: 400}}>{l.n}</Heading>
+                    <Heading level={3} type="display-3" color="accent" style={{fontWeight: 600, letterSpacing: '-0.02em'}}>{l.n}</Heading>
                     <Text type="body">{l.title}</Text>
                     <HStack>
                       <Badge label={l.status} variant={l.status === 'Built' ? 'success' : 'neutral'} />
@@ -276,7 +276,7 @@ export default function Sections() {
 
       <VStack width="100%" hAlign="center" gap={5} padding={10} style={{background: BAND_GRADIENT, color: 'white'}}>
         <Kicker tone="plain">Let’s build yours</Kicker>
-        <Heading level={2} type="display-1" color="inherit" justify="center" id="contact" className="band-title" style={{fontWeight: 400, fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', lineHeight: 1}}>
+        <Heading level={2} type="display-1" color="inherit" justify="center" id="contact" className="band-title" style={{fontWeight: 700, letterSpacing: '-0.03em', fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', lineHeight: 1}}>
           Discuss a custom workflow
         </Heading>
         <VStack maxWidth={620}>
