@@ -3,5 +3,6 @@
   "installCommand": "cd portfolio && npm ci",
   "buildCommand": "cd portfolio && npm run build",
   "outputDirectory": "portfolio/dist",
-  "framework": null
+  "framework": null,
+  "rewrites": [{"source": "/links", "destination": "/index.html"}]
 }

@@ -1,4 +1,4 @@
-import {StrictMode, useCallback, useEffect, useState} from 'react';
+import {StrictMode, Suspense, lazy, useCallback, useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
@@ -8,6 +8,10 @@ import App from './App.tsx';
 import type {Mode} from './ui';
 
 const KEY = 'souba-mode';
+
+// /links is a separate, light page for the link in bio. Everything else is the portfolio.
+const LinksPage = lazy(() => import('./LinksPage'));
+const isLinksPage = window.location.pathname.replace(/\/+$/, '') === '/links';
 
 // Storage can be blocked (privacy settings); fall back to memory instead of crashing.
 function readMode(): Mode {
@@ -34,7 +38,13 @@ function Root() {
 
   return (
     <Theme theme={themes[defaultThemeSlug]} mode={mode}>
-      <App mode={mode} onToggleMode={toggle} />
+      {isLinksPage ? (
+        <Suspense fallback={null}>
+          <LinksPage mode={mode} onToggleMode={toggle} />
+        </Suspense>
+      ) : (
+        <App mode={mode} onToggleMode={toggle} />
+      )}
     </Theme>
   );
 }
